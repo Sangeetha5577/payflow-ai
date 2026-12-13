@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayFlow AI — Your Money. Your Wallet. Your Future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="container flex items-center justify-between" style="height:68px;">
+      <a href="/" class="brand-logo" style="color:var(--navy);">
+        <span class="brand-mark">PF</span>
+        <span>PayFlow <span style="color:var(--blue);">AI</span></span>
+      </a>
+      <nav class="flex items-center gap-3">
+        <a href="#pillars" class="text-sm font-bold text-muted">3 Pillars</a>
+        <a href="#features" class="text-sm font-bold text-muted">Features</a>
+        <a href="#how-it-works" class="text-sm font-bold text-muted">How It Works</a>
+        {% if user %}
+          <a href="/portal" class="btn btn-primary btn-sm">Open {{ user.role.name|title }} Portal</a>
+        {% else %}
+          <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Sign In</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Create Wallet</button>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container grid grid-2 items-center">
+      <div>
+        <span class="badge" style="background:rgba(0,186,242,0.2);color:#7dd3fc;">SMART DIGITAL WALLET &amp; AI PLATFORM</span>
+        <h1>Your Money. Your Wallet. Your Future.</h1>
+        <p class="lead">
+          PayFlow AI reimagines the digital wallet from a pass-through payment tool into your daily financial home — combining ledger-accurate payments, Scikit-learn AI money intelligence, BFSI discovery, and a full Merchant &amp; Platform ecosystem.
+        </p>
+        <div class="flex gap-2 mt-3" style="flex-wrap:wrap;">
+          {% if user %}
+            <a href="/portal" class="btn btn-accent">Go to Dashboard &rarr;</a>
+          {% else %}
+            <button class="btn btn-accent" onclick="openAuthModal('register')">Get Started Free (Demo)</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="openAuthModal('login')">Demo Login &amp; Roles</button>
+          {% endif %}
+        </div>
+        <p class="text-xs mt-2" style="color:rgba(255,255,255,0.75);">
+          Not an official Paytm product. Simulated payments, OTP, and educational BFSI listings only.
+        </p>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.97);color:var(--text);">
+        <div class="flex justify-between items-center mb-2">
+          <strong style="color:var(--navy);">Instant Demo Access (All 3 Roles)</strong>
+          <span class="badge badge-blue">Live DB + ML</span>
+        </div>
+        <p class="text-sm text-muted">Click any role below to preview with seeded multi-month ledger history:</p>
+        <div class="grid gap-2 mt-2">
+          <button class="btn btn-outline justify-between" onclick="quickDemoLogin('customer@payflow.demo','Demo@123','customer')">
+            <span><strong>Customer Portal</strong> · Aarav Sharma</span>
+            <span class="badge badge-blue">Wallet + AI + BFSI</span>
+          </button>
+          <button class="btn btn-outline justify-between" onclick="quickDemoLogin('merchant@payflow.demo','Demo@123','merchant')">
+            <span><strong>Merchant Portal</strong> · Brew &amp; Basket Mart</span>
+            <span class="badge badge-green">POS + Loyalty</span>
+          </button>
+          <button class="btn btn-outline justify-between" onclick="quickDemoLogin('creator@payflow.demo','Demo@123','merchant')">
+            <span><strong>Creator / Gig Platform</strong> · CraftGig Hub</span>
+            <span class="badge badge-navy">Bulk Payouts</span>
+          </button>
+          <button class="btn btn-outline justify-between" onclick="quickDemoLogin('admin@payflow.demo','Admin@123','admin')">
+            <span><strong>Admin Portal</strong> · Platform Ops</span>
+            <span class="badge badge-amber">KPIs + AI Monitor</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars" class="section">
+    <div class="container">
+      <h2 class="section-title">Three Strategic Business Pillars</h2>
+      <p class="text-muted">Every feature in PayFlow AI is engineered to drive wallet retention, repeat usage, and ecosystem value.</p>
+      <div class="grid grid-3 mt-3">
+        <div class="card">
+          <span class="badge badge-blue">PILLAR 1</span>
+          <h3 style="color:var(--navy);margin:10px 0 6px;">Make the Wallet the Default Balance</h3>
+          <p class="text-sm text-muted">Turn wallet balances into active daily spending power with Where Did My Money Go?, Smart Saving Challenges, Subscription Leak Detector, and personalised offers.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-navy">PILLAR 2</span>
+          <h3 style="color:var(--navy);margin:10px 0 6px;">Wallet as Gateway to BFSI</h3>
+          <p class="text-sm text-muted">Bridge everyday spending to responsible financial growth with an educational Financial Wellness Score, Future Me projections, and transparent Credit, Insurance &amp; Investment learning.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-green">PILLAR 3</span>
+          <h3 style="color:var(--navy);margin:10px 0 6px;">Merchant &amp; Platform Ecosystem</h3>
+          <p class="text-sm text-muted">Empower retail merchants, creators, gig platforms, and enterprises with payment links, demo QR collection, bulk CSV payouts, repeat customer insights, and Loyalty Passports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">Core Platform Capabilities</h2>
+      <div class="grid grid-4 mt-3">
+        <div class="card"><strong style="color:var(--navy);">Ledger-First Wallet</strong><p class="text-sm text-muted mt-1">Immutable credit/debit ledger entries with row locking and idempotency keys.</p></div>
+        <div class="card"><strong style="color:var(--navy);">Money Detective AI</strong><p class="text-sm text-muted mt-1">Scikit-learn TF-IDF categoriser, LinearRegression predictor &amp; IsolationForest anomaly checks.</p></div>
+        <div class="card"><strong style="color:var(--navy);">Voice &amp; Chat Assistant</strong><p class="text-sm text-muted mt-1">Ask natural questions about your real balance, food spend, and budgets.</p></div>
+        <div class="card"><strong style="color:var(--navy);">Split &amp; Family Planner</strong><p class="text-sm text-muted mt-1">Household budgeting, shared expense splits, bill calendar, and Money Memory notes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <h2 class="section-title">How PayFlow AI Works</h2>
+      <div class="grid grid-3 mt-3">
+        <div class="card"><strong>1. Load &amp; Pay Smart</strong><p class="text-sm text-muted mt-1">Simulate wallet top-ups, scan demo merchant QRs, pay bills, and download instant receipts.</p></div>
+        <div class="card"><strong>2. Track &amp; Predict</strong><p class="text-sm text-muted mt-1">Explore Where Did My Money Go?, test Spend Before You Buy, and check Future Me projections.</p></div>
+        <div class="card"><strong>3. Grow &amp; Retain</strong><p class="text-sm text-muted mt-1">Unlock Loyalty Passport stamps, Saving Challenge badges, and BFSI education.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:var(--navy-dark);color:rgba(255,255,255,0.82);padding:32px 0;">
+    <div class="container flex justify-between items-center" style="flex-wrap:wrap;gap:14px;">
+      <div>
+        <strong style="color:#fff;">PayFlow AI</strong> · Your Money. Your Wallet. Your Future.
+        <div class="text-xs" style="color:rgba(255,255,255,0.65);">PayFlow AI · Contact: support@payflow.demo</div>
+      </div>
+      <div class="text-xs">Built with Flask · MySQL Schema · Scikit-learn · Chart.js</div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="flex justify-between items-center mb-2">
+        <h3 id="authTitle" style="margin:0;color:var(--navy);">Sign In to PayFlow AI</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeAuthModal()">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        <button class="tab-btn" id="tabOtp" onclick="switchAuthTab('otp')">OTP Verify</button>
+      </div>
+
+      <form id="loginForm" onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email or Mobile</label>
+          <input class="form-control" id="loginEmail" required placeholder="customer@payflow.demo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input class="form-control" id="loginPassword" type="password" required placeholder="Enter password">
+            <button type="button" class="toggle-pw" onclick="togglePw('loginPassword', this)">Show</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Portal Role (Optional check)</label>
+          <select class="form-control" id="loginRole">
+            <option value="">Auto-detect from account</option>
+            <option value="customer">Customer</option>
+            <option value="merchant">Merchant / Platform</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="submitRegister(event)">
+        <div class="form-group">
+          <label class="form-label">Account Type</label>
+          <select class="form-control" id="regRole" onchange="document.getElementById('regMerchantFields').classList.toggle('hidden', this.value !== 'merchant')">
+            <option value="customer">Customer Wallet</option>
+            <option value="merchant">Merchant / Creator / Gig Platform</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-control" id="regName" required placeholder="e.g. Riya Kulkarni">
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-control" id="regEmail" type="email" required placeholder="riya@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <input class="form-control" id="regMobile" required placeholder="9876500001">
+          </div>
+        </div>
+        <div id="regMerchantFields" class="hidden">
+          <div class="form-group">
+            <label class="form-label">Business / Platform Name</label>
+            <input class="form-control" id="regBizName" placeholder="e.g. Urban Brew Cafe">
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input class="form-control" id="regBizCat" placeholder="Food & Grocery">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Platform Type</label>
+              <select class="form-control" id="regPlatformType">
+                <option value="retail">Retail Merchant</option>
+                <option value="creator">Creator Platform</option>
+                <option value="gig">Gig Economy</option>
+                <option value="enterprise">Enterprise</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password (min 6 chars)</label>
+          <div class="input-group">
+            <input class="form-control" id="regPassword" type="password" minlength="6" required>
+            <button type="button" class="toggle-pw" onclick="togglePw('regPassword', this)">Show</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Create Demo Account</button>
+      </form>
+
+      <div id="otpForm" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Mobile or Email</label>
+          <div class="flex gap-2">
+            <input class="form-control" id="otpTarget" placeholder="9876543210">
+            <button class="btn btn-outline btn-sm" type="button" onclick="sendDemoOtp()">Send OTP</button>
+          </div>
+        </div>
+        <div id="otpPreviewBox" class="text-sm font-bold text-muted mb-2"></div>
+        <div class="form-group">
+          <label class="form-label">Enter 6-Digit Verification Code</label>
+          <div class="flex gap-2">
+            <input class="form-control" id="otpCode" placeholder="123456">
+            <button class="btn btn-primary btn-sm" type="button" onclick="verifyDemoOtp()">Verify</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="authMsg" class="text-sm mt-2"></div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    function openAuthModal(tab) {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthTab(tab || 'login');
+    }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+    function switchAuthTab(tab) {
+      ['login','register','otp'].forEach(t => {
+        document.getElementById(t + 'Form').classList.toggle('hidden', t !== tab);
+        document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+      });
+      document.getElementById('authTitle').textContent =
+        tab === 'register' ? 'Create Your PayFlow AI Account' : (tab === 'otp' ? 'Simulated OTP Verification' : 'Sign In to PayFlow AI');
+    }
+    async function quickDemoLogin(email, password, role) {
+      try {
+        await api('/api/auth/login', 'POST', { email, password, role });
+        window.location.href = '/portal';
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+    async function submitLogin(e) {
+      e.preventDefault();
+      try {
+        await api('/api/auth/login', 'POST', {
+          email: document.getElementById('loginEmail').value,
+          password: document.getElementById('loginPassword').value,
+          role: document.getElementById('loginRole').value
+        });
+        window.location.href = '/portal';
+      } catch (err) {
+        document.getElementById('authMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`;
+      }
+    }
+    async function submitRegister(e) {
+      e.preventDefault();
+      try {
+        await api('/api/auth/register', 'POST', {
+          role: document.getElementById('regRole').value,
+          full_name: document.getElementById('regName').value,
+          email: document.getElementById('regEmail').value,
+          mobile: document.getElementById('regMobile').value,
+          password: document.getElementById('regPassword').value,
+          business_name: document.getElementById('regBizName').value,
+          business_category: document.getElementById('regBizCat').value,
+          platform_type: document.getElementById('regPlatformType').value
+        });
+        window.location.href = '/portal';
+      } catch (err) {
+        document.getElementById('authMsg').innerHTML = `<span style="color:var(--danger);">${err.message}</span>`;
+      }
+    }
+    async function sendDemoOtp() {
+      try {
+        const res = await api('/api/auth/otp/send', 'POST', { target: document.getElementById('otpTarget').value });
+        const d = res.data;
+        if (d.delivery_channel === 'smtp_email') {
+          document.getElementById('otpPreviewBox').innerHTML = `<span class="badge badge-green">Verification code emailed to ${esc(d.target)}</span>`;
+        } else {
+          document.getElementById('otpPreviewBox').innerHTML = `Security Alert: Your verification code is <span class="badge badge-blue">${esc(d.otp_code)}</span> (valid 10m)`;
+        }
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+    async function verifyDemoOtp() {
+      try {
+        await api('/api/auth/otp/verify', 'POST', {
+          target: document.getElementById('otpTarget').value,
+          otp_code: document.getElementById('otpCode').value
+        });
+        showToast('Demo OTP verified!', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+    if (new URLSearchParams(location.search).get('auth') === 'login') openAuthModal('login');
+  </script>
+</body>
+</html>
